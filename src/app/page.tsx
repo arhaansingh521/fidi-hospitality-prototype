@@ -96,7 +96,7 @@ export default function Home() {
     </p>
 
     <a
-      href="#about"
+      href="who-we-are"
       className="w-fit border-b-2 border-amber-600 pb-2
       text-sm font-semibold text-slate-900
       transition hover:text-amber-700"
