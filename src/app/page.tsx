@@ -1,29 +1,55 @@
+"use client";
 
+import Image from "next/image";
+import { useState, useEffect } from "react";
 export default function Home() {
   const venues = [
     {
       name: "Corporate Conference Center",
       category: "Corporate Event Space",
-      description: "A Well Equipped Conference Center in the Heart of Times Square, NYC."
+      description: "A Well Equipped Conference Center in the Heart of Times Square, NYC.",
+      image: "/images/ccc.jpg"
     },
     {
       name: "48 Wall Street Events",
       category: "Private Events",
-      description: "Historic Event Venue in Lower Manhattan."
+      description: "Historic Event Venue in Lower Manhattan.",
+      image: "/images/48.avif"
     },
     {
       name: "FiDi Mezzanine",
       category: "Private Events",
-      description: "Manhattan's Premier Event Venue in the Financial District."
+      description: "Manhattan's Premier Event Venue in the Financial District.",
+      image: "/images/mezzanine.avif"
     }
   ];
+  const heroImages = [
+    "/images/catering.jpg",
+    "/images/design.jpg",
+    "/images/unique-venues-body.jpg",
+    "/images/venue-1398x1049.jpg",
+  ];
+  const [currentImage, setCurrentImage] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((previousImage) =>
+        (previousImage + 1) % heroImages.length
+      );
+    }, 5000);
+  
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
   return (
     <main className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-10 py-6">
-        <h1 className="text-xl font-bold tracking-widest">
-          FiDi HOSPITALITY
-        </h1>
+      <nav className="flex items-center justify-between px-10 py-3">
+        <Image
+        src="/images/logo.png"
+        alt="FiDi Hospitality"
+        width={180}
+        height={60}
+        className="h-auto w-[110px]"
+        />
 
         <div className="flex gap-8 text-sm">
           <a href="#">Home</a>
@@ -35,33 +61,41 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="flex min-h-[600px] items-center bg-slate-800 px-16 text-white">
-        <div className="max-w-2xl">
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-amber-300">
-            Hospitality · Venue Management · Events
-          </p>
+<section className="relative flex min-h-[600px] items-center justify-center overflow-hidden">
 
-          <h2 className="mb-6 text-6xl font-semibold leading-tight">
-            Elevating Spaces.
-            <br />
-            Creating Experiences.
-          </h2>
+{/* Background slideshow */}
+{heroImages.map((image, index) => (
+  <Image
+    key={image}
+    src={image}
+    alt="FiDi Hospitality venue"
+    fill
+    priority={index === 0}
+    className={`object-cover transition-opacity duration-1000 ${
+      currentImage === index ? "opacity-100" : "opacity-0"
+    }`}
+  />
+))}
 
-          <p className="mb-8 max-w-lg text-lg text-gray-200">
-            Comprehensive hospitality and venue management
-            solutions designed to maximize your space's potential.
-          </p>
+{/* Dark overlay */}
+<div className="absolute inset-0 bg-black/50"></div>
 
-          <a
-            href="#services"
-            className="inline-block bg-amber-300 px-8 py-4
-            text-sm font-semibold text-slate-900
-            transition hover:bg-amber-400"
-          >
-            EXPLORE OUR SERVICES
-          </a>
-        </div>
-      </section>
+{/* Hero content */}
+<div className="relative z-10 px-6 text-center text-white">
+  <h1 className="text-5xl font-bold">
+    Elevating Spaces. Creating Experiences.
+  </h1>
+
+  <p className="mt-6 text-lg">
+    Thoughtful hospitality management and unforgettable experiences.
+  </p>
+
+  <a href="#services" className="mt-8 inline-block bg-white px-8 py-3 text-black">
+    Explore Our Services
+  </a>
+</div>
+
+</section>
 
 {/* About Section */}
 <section className="grid grid-cols-1 md:grid-cols-2 gap-12 px-10 md:px-16 py-24">
@@ -90,11 +124,14 @@ export default function Home() {
     </a>
   </div>
 
-  <div className="flex min-h-[350px] items-center justify-center bg-slate-200">
-    <p className="text-sm uppercase tracking-widest text-slate-500">
-      About Image Placeholder
-    </p>
-  </div>
+<div className="relative h-[400px] w-full">
+<Image
+  src="/images/hospitality-stairs.jpg"
+  alt="FiDi Hospitality"
+  fill
+  className="object-cover rounded-lg"
+/>
+</div>
 </section>
 
 {/* Services Section */}
@@ -150,6 +187,7 @@ export default function Home() {
     </div>
   </div>
 </section>
+{/* Venues Section */}
 <section className="px-10 py-24 md:px-16">
   <div className="mx-auto max-w-6xl">
     <div className="mb-12">
@@ -173,12 +211,15 @@ export default function Home() {
           key={venue.name}
           className="group overflow-hidden border border-gray-200 bg-white"
         >
-          {/* Image Placeholder */}
-          <div className="flex h-64 items-center justify-center bg-slate-200 transition group-hover:bg-slate-300">
-            <span className="text-sm uppercase tracking-widest text-slate-500">
-              Venue Image
-            </span>
-          </div>
+          {/* Venue Image */}
+          <div className="relative h-64 overflow-hidden">
+          <Image
+            src={venue.image}
+            alt={venue.name}
+            fill
+            className="object-cover transition duration-500 group-hover:scale-105"
+         />
+        </div>
 
           {/* Venue Information */}
           <div className="p-6">
@@ -238,10 +279,13 @@ export default function Home() {
 <footer className="bg-slate-950 px-10 py-12 text-white md:px-16">
   <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 md:flex-row">
     <div>
-      <h2 className="mb-4 text-xl font-bold tracking-widest">
-        FiDi HOSPITALITY
-      </h2>
-
+      <Image
+      src="/images/logo-white-200h.png"
+      alt="FiDi Hospitality"
+      width={180}
+      height={60}
+      className="h-auto w-[110px]"
+      />
       <p className="max-w-sm text-sm leading-6 text-gray-400">
         Creating exceptional hospitality experiences through
         thoughtful venue management and service.
