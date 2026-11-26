@@ -4,13 +4,59 @@
 import { useState } from "react";
 
 export default function Contact() {
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
   });
-
+  const [statusMessage, setStatusMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [event.target.name]: event.target.value,
+    });
+  };
+  
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+  
+    setIsSubmitting(true);
+    setStatusMessage("");
+  
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/inquiries/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+  
+      const data = await response.json();
+  
+      if (!response.ok) {
+        throw new Error("Failed to submit inquiry.");
+      }
+  
+      setStatusMessage(data.message);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      setStatusMessage("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <main>
       {/* Page Header */}
@@ -91,13 +137,16 @@ export default function Contact() {
               Send Us a Message
             </h2>
 
-            <form className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label className="mb-2 block text-sm font-medium text-gray-700">
                   Name
                 </label>
                 <input
                   type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   required
                   className="w-full border border-gray-300 px-4 py-3 outline-none focus:border-amber-600"
                   placeholder="Your name"
@@ -110,6 +159,9 @@ export default function Contact() {
                 </label>
                 <input
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   required
                   className="w-full border border-gray-300 px-4 py-3 outline-none focus:border-amber-600"
                   placeholder="Your email address"
@@ -122,6 +174,9 @@ export default function Contact() {
                 </label>
                 <input
                   type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
                   className="w-full border border-gray-300 px-4 py-3 outline-none focus:border-amber-600"
                   placeholder="What is this regarding?"
                 />
@@ -132,6 +187,9 @@ export default function Contact() {
                   Message
                 </label>
                 <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
                   required
                   rows={5}
                   className="w-full resize-none border border-gray-300 px-4 py-3 outline-none focus:border-amber-600"
@@ -141,10 +199,16 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full bg-slate-900 px-6 py-3 font-semibold text-white transition hover:bg-amber-700"
-              >
-                Send Message
+                disabled={isSubmitting}
+                className="w-full bg-slate-900 px-6 py-3 font-semibold text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
+              {statusMessage && (
+                <p className="text-sm text-gray-700">
+                  {statusMessage}
+                </p>
+              )}
             </form>
           </div>
 
