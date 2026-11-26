@@ -20,6 +20,7 @@ export default function Navbar() {
         <a href="/who-we-are">Who We Are</a>
         <a href="/services">Services</a>
         <a href="/venues">Venues</a>
+        <a href="/food">Food and Beverage</a>
         <a href="/contact">Contact</a>
       </div>
     </nav>

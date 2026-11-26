@@ -26,6 +26,7 @@ export default function Footer() {
                 <li><a href="/about" className="hover:text-white">Who We Are</a></li>
                 <li><a href="/services" className="hover:text-white">Services</a></li>
                 <li><a href="/venues" className="hover:text-white">Venues</a></li>
+                <li><a href="/food" className="hover:text-white">Food and Beverage</a></li>
                 <li><a href="/contact" className="hover:text-white">Contact</a></li>
             </ul>
             </div>

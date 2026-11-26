@@ -226,6 +226,14 @@ export default function Home() {
         </div>
       ))}
     </div>
+    <a
+      href="venues"
+      className="w-fit border-b-2 border-amber-600 pb-2
+      text-sm font-semibold text-slate-900
+      transition hover:text-amber-700"
+    >
+      See All →
+    </a>
   </div>
 </section>
 
