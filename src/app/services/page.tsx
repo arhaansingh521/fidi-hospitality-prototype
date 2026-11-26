@@ -150,7 +150,7 @@ export default function Services() {
             </p>
 
             <Link
-            href="/catering"
+            href="/food"
             className="inline-block rounded bg-amber-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-amber-800"
             >
             Explore Catering
