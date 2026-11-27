@@ -119,7 +119,26 @@ The backend API will be available at:
 
 ## Screenshots
 
-_Add project screenshots here._
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Get In Touch
+![Get In Touch](screenshots/get-in-touch.png)
+
+### About
+![About](screenshots/why-partner.png)
+
+### Services
+![Services](screenshots/services.png)
+
+### Venues
+![Venues](screenshots/venues.png)
+
+### Catering
+![Catering](screenshots/catering.png)
+
+### Contact
+![Contact](screenshots/contact-form.png)
 
 ## Notes
 
