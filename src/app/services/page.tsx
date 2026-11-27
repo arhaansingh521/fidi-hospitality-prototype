@@ -200,10 +200,8 @@ export default function Services() {
             for their special events across a wide range of styles.
             </p>
         </div>
-
         </div>
       </section>
-
     </main>
   );
 }
