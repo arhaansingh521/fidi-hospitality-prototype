@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FiDi Hospitality Website Prototype
+
+A full-stack website prototype inspired by FiDi Hospitality, built as a development project.
+
+## Technologies Used
+
+**Frontend**
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+**Backend**
+- Python
+- Django
+- Django REST Framework
+- SQLite
+
+## Features
+
+- Multi-page website with Home, Who We Are, Venues, Services, Catering, and Contact pages
+- Responsive navigation and page layouts
+- Hero image slideshow
+- Contact form connected to a Django REST API
+- Inquiry submissions stored in a SQLite database
+
+## Project Structure
+
+```text
+fidi-hospitality-prototype/
+├── backend/
+│   ├── config/
+│   ├── inquiries/
+│   ├── manage.py
+│   └── requirements.txt
+├── public/
+├── src/
+│   └── app/
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- Python
+
+### Frontend Setup
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Backend Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Navigate to the backend directory:
 
-## Learn More
+```bash
+cd backend
+```
 
-To learn more about Next.js, take a look at the following resources:
+Create and activate a virtual environment:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+python -m venv venv
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Install dependencies:
 
-## Deploy on Vercel
+```bash
+pip install -r requirements.txt
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Create a `.env` file inside the `backend/` directory.
+
+Generate a Django secret key by running this command from the backend directory (with your virtual environment activated):
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Copy the generated key into your `.env` file:
+
+```env
+DJANGO_SECRET_KEY=your-generated-secret-key
+```
+
+**Important:** Never commit your `.env` file or share your secret key publicly. Each developer should generate their own key.
+
+Apply database migrations:
+
+```bash
+python manage.py migrate
+```
+
+Start the Django development server:
+
+```bash
+python manage.py runserver
+```
+
+The backend API will be available at:
+
+`http://127.0.0.1:8000/api/inquiries/`
+
+## Screenshots
+
+_Add project screenshots here._
+
+## Notes
+
+This project is a prototype intended for demonstration and development purposes. It is not configured for production deployment.
